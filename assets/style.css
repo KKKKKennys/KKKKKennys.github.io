@@ -423,3 +423,9 @@ html:not(.js) .opener .info { opacity: 1; transform: none; clip-path: none; }
 #nereid .opener .frame video { object-fit: contain; transform: none; }
 .vctl .film-link { display: inline-flex; align-items: center; padding: 8px 15px; border-radius: 99px; font-size: 13px; }
 @media (max-width: 899px) { .vctl .film-link { padding: 7px 14px; font-size: 12px; } }
+
+/* Nine NEREID cameras keep their individual aspect ratios at a common height. */
+@media (min-width: 900px) {
+  #nereid .track figure { width: calc(min(41vw, 640px, var(--vh) * .58) * var(--ratio)); }
+  #nereid .track img { aspect-ratio: auto; object-fit: contain; }
+}

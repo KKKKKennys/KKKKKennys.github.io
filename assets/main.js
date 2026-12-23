@@ -88,7 +88,7 @@
     status(v, 'loading');
     v.preload = 'auto';
     const resolution = pickRes(v);
-    const revision = resolution === 'm480' && v.dataset.previewVersion;
+    const revision = v.dataset.mediaVersion || (resolution === 'm480' && v.dataset.previewVersion);
     v.src = v.dataset.src + '-' + resolution + '.mp4' + (revision ? '?v=' + encodeURIComponent(revision) : '');
     v.load();
   }
